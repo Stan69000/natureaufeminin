@@ -75,7 +75,7 @@ RewriteRule ^naturopathie/?$ /prestations/naturopathie/ [R=301,L]
   # script-src 'unsafe-inline' : Astro genere deux scripts inline non hashes
   #   (initialisation du theme, comportement de l'en-tete).
   # img-src cdn.sanity.io : images de contenu servies par le CMS.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.sanity.io https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto: https://liberlo.com"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.sanity.io https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com https://admin.stan-bouchet.fr; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto: https://liberlo.com"
 
   # Les fichiers /_astro/ portent un hash dans leur nom : immuables par construction.
   <FilesMatch "\.(css|js|woff2)$">
