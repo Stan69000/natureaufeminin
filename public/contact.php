@@ -14,7 +14,6 @@ $allowedOrigins = [
 ];
 
 $recipientEmail = "naturaufeminin@gmail.com";
-$turnstileSecretKey = "0x4AAAAAAC0otThoEFz36cHL0t1A6omcK2U";
 $siteBaseUrl = "https://naturaufeminin.fr";
 
 function jsonResponse(int $status, array $payload): void
@@ -131,6 +130,19 @@ function clientIp(): string
   }
 
   return $remoteAddr;
+}
+
+// Le secret n'est jamais dans le depot (public) : le deploiement l'ecrit dans
+// .turnstile_secret a partir du secret GitHub TURNSTILE_SECRET_KEY. Apache
+// refuse de servir les fichiers commencant par un point.
+function turnstileSecretKey(): string
+{
+  $raw = getenv("TURNSTILE_SECRET_KEY");
+  if (!is_string($raw) || trim($raw) === "") {
+    $path = __DIR__ . "/.turnstile_secret";
+    $raw = is_file($path) ? file_get_contents($path) : "";
+  }
+  return is_string($raw) ? trim($raw) : "";
 }
 
 function isRateLimited(string $ip): bool
@@ -269,6 +281,11 @@ if ($messageLength > 5000) {
 
 // Timing-based rejection removed: Turnstile, honeypot and IP rate limiting
 // already provide anti-spam protection without blocking legitimate users.
+
+$turnstileSecretKey = turnstileSecretKey();
+if ($turnstileSecretKey === "") {
+  jsonResponse(503, ["error" => "Captcha not configured"]);
+}
 
 $turnstilePayload = http_build_query([
   "secret" => $turnstileSecretKey,
