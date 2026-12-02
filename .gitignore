@@ -24,3 +24,6 @@ pnpm-debug.log*
 .idea/
 
 .sanity/
+
+# secret Turnstile pour un test local de contact.php
+.turnstile_secret

@@ -131,7 +131,9 @@ if (structuredData) {
   }
 }
 
-const structuredDataJson = JSON.stringify(defaultStructuredData);
+// Des champs du CMS (titre de page...) finissent dans ce <script> : un "</script>"
+// saisi dans l'admin fermerait la balise. < reste du JSON valide.
+const structuredDataJson = JSON.stringify(defaultStructuredData).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>

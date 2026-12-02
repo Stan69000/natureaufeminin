@@ -83,6 +83,18 @@ jobs:
         env:
           TRUSTED_PROXY_IPS: ${{ secrets.TRUSTED_PROXY_IPS }}
 
+      # Sans ce fichier, contact.php repond 503 : on echoue ici plutot que de
+      # deployer un formulaire hors service.
+      - name: Write Turnstile secret
+        run: |
+          if [ -z "${TURNSTILE_SECRET_KEY:-}" ]; then
+            echo "::error::Secret TURNSTILE_SECRET_KEY manquant"
+            exit 1
+          fi
+          printf "%s" "$TURNSTILE_SECRET_KEY" > dist/.turnstile_secret
+        env:
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+
       - name: Upload dist artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
