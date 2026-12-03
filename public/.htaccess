@@ -101,6 +101,12 @@ RewriteRule ^naturopathie/?$ /prestations/naturopathie/ [R=301,L]
   AddOutputFilterByType DEFLATE text/plain text/html text/css application/javascript application/json image/svg+xml
 </IfModule>
 
+# Fichiers caches ecrits au deploiement (.turnstile_secret, .trusted_proxy_ips) :
+# O2Switch les refuse deja, la regle ne depend plus de sa configuration.
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
 <FilesMatch "^(\.env|\.git|composer\.(json|lock)|package(-lock)?\.json|README\.md)$">
   Require all denied
 </FilesMatch>
