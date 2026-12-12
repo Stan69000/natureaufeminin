@@ -15,9 +15,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "sanitize-html": "^2.18.2",
-    "styled-components": "^6.6.0"
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
