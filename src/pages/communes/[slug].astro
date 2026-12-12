@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { communeSeoItems } from "../../data/communes-seo";
+import { communeSeoItems, getCommunePageDescription, getCommunePageTitle } from "../../data/communes-seo";
+import { siteConfig } from "../../data/site";
 
 export function getStaticPaths() {
   return communeSeoItems.map((commune) => ({
@@ -11,8 +12,8 @@ export function getStaticPaths() {
 
 const { commune } = Astro.props;
 
-const title = `Naturopathe, symptothermie & doula à ${commune.name}`;
-const description = `Naturopathie, symptothermie et doula à ${commune.name} (${commune.nearbyLabel}) : au cabinet, à domicile ou en visio.`;
+const title = getCommunePageTitle(commune);
+const description = getCommunePageDescription(commune);
 
 const nearbyLinks = commune.nearbyCommunes
   .map((communeName) => communeSeoItems.find((item) => item.name === communeName))
@@ -32,7 +33,7 @@ const structuredData = [
       },
       {
         "@type": "ServiceChannel",
-        serviceUrl: "https://naturaufeminin.fr/contact",
+        serviceUrl: `${siteConfig.url}/contact/`,
       },
     ],
   },

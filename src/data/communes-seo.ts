@@ -230,3 +230,11 @@ export const communeSeoItems: CommuneSeoItem[] = [
     ],
   },
 ];
+
+export function getCommunePageTitle(commune: CommuneSeoItem): string {
+  return `Naturopathe, symptothermie & doula à ${commune.name}`;
+}
+
+export function getCommunePageDescription(commune: CommuneSeoItem): string {
+  return `Naturopathie, symptothermie et doula à ${commune.name} (${commune.nearbyLabel}) : au cabinet, à domicile ou en visio.`;
+}
