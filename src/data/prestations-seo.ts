@@ -147,7 +147,7 @@ function buildStructuredData(input: PrestationSeoData): Record<string, unknown>[
       name: input.serviceName,
       serviceType: input.serviceType,
       description: input.description,
-      url: new URL(input.path, siteConfig.url).toString(),
+      url: new URL(`${input.path}/`, siteConfig.url).toString(),
       areaServed: "France",
       availableChannel: [
         { "@type": "ServiceChannel", serviceLocation: { "@type": "Place", name: siteConfig.city } },
@@ -155,9 +155,10 @@ function buildStructuredData(input: PrestationSeoData): Record<string, unknown>[
       ],
       provider: {
         "@type": "ProfessionalService",
+        "@id": `${siteConfig.url}/#business`,
         name: siteConfig.name,
-        url: siteConfig.url,
-        telephone: siteConfig.phone,
+        url: `${siteConfig.url}/`,
+        telephone: siteConfig.phoneInternational,
       },
     },
     {
