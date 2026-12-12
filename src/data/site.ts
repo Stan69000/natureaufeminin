@@ -6,6 +6,7 @@ export const siteConfig = {
   url: "https://naturaufeminin.fr",
   phone: "06 44 09 21 12",
   phoneHref: "tel:+33644092112",
+  phoneInternational: "+33644092112",
   city: "Fleurieux-sur-l'Arbresle",
   // Adresse normalisee selon la Base Adresse Nationale (api-adresse.data.gouv.fr).
   // A reporter a l'identique sur la fiche Google Business : la coherence NAP

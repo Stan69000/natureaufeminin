@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { communeSeoItems } from "../data/communes-seo";
 import { getDefaultPageSeo } from "../data/seo";
+import { siteConfig } from "../data/site";
 
 const path = "/ouest-lyonnais";
 const defaultSeo = getDefaultPageSeo(path);
@@ -25,7 +26,7 @@ const structuredData = {
     },
     {
       "@type": "ServiceChannel",
-      serviceUrl: "https://naturaufeminin.fr/contact",
+      serviceUrl: `${siteConfig.url}/contact/`,
     },
   ],
 };

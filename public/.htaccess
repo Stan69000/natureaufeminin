@@ -65,6 +65,11 @@ RewriteRule ^doula-un-bebe-pour-bientot/?$ /prestations/doula/ [R=301,L]
 RewriteRule ^lecoute-corporelle-par-la-voie-des-sens/?$ /prestations/ecoute-corporelle/ [R=301,L]
 RewriteRule ^naturopathie/?$ /prestations/naturopathie/ [R=301,L]
 
+## 4. /communes/ n'a pas de page d'index (seulement /communes/<slug>/) : Apache
+##    y repondait 403. La page qui chapeaute les communes est /zones-desservies/.
+##    L'ancre $ laisse passer les pages des communes.
+RewriteRule ^communes/?$ /zones-desservies/ [R=301,L]
+
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set X-Frame-Options "DENY"
@@ -95,6 +100,12 @@ RewriteRule ^naturopathie/?$ /prestations/naturopathie/ [R=301,L]
   ExpiresByType image/x-icon "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Sans charset, Apache sert /llms.txt en text/plain sans encodage et les accents
+# peuvent etre lus en Latin-1.
+<IfModule mod_mime.c>
+  AddCharset UTF-8 .txt
 </IfModule>
 
 <IfModule mod_deflate.c>
