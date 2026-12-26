@@ -15,8 +15,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.14",
-    "sanitize-html": "^2.18.2",
+    "astro": "^7.5.2",
+    "sanitize-html": "^2.19.0",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
