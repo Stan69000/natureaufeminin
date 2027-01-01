@@ -393,8 +393,25 @@ textarea:focus-visible {
     var(--shadow-soft);
 }
 
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-primary:hover {
+  color: #10261c;
+}
+
 :root[data-theme="dark"] .wp-content .btn-liberlo {
-  background: linear-gradient(120deg, #75ab90, #4f826b) !important;
+  background: linear-gradient(120deg, var(--brand), var(--brand-deep)) !important;
+  color: #10261c !important;
+}
+
+:root[data-theme="dark"] .wp-content .btn-liberlo .text,
+:root[data-theme="dark"] .tarifs-cta-panel .tarifs-cta-button {
+  color: #10261c !important;
+}
+
+:root[data-theme="dark"] .btn-secondary,
+:root[data-theme="dark"] .prestation-links a {
+  background: color-mix(in oklab, var(--surface-strong) 88%, white);
+  color: var(--brand-deep);
 }
 
 :root[data-theme="dark"] .section {
