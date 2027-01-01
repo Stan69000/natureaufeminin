@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Natur' Au Feminin",
-  title: "Natur' Au Feminin | Naturopathie feminine, symptothermie et accompagnement doula",
+  title: "Natur' Au Feminin | Naturopathie féminine, symptothermie et accompagnement doula",
   description:
-    "Accompagnement en naturopathie feminine, gestion naturelle de la fertilite, regulation emotionnelle et doula. Consultations a Fleurieux-sur-l'Arbresle, a domicile ou en visio.",
+    "Accompagnement en naturopathie féminine, gestion naturelle de la fertilité, régulation émotionnelle et doula. Consultations à Fleurieux-sur-l'Arbresle, à domicile ou en visio.",
   url: "https://naturaufeminin.fr",
   phone: "06 44 09 21 12",
   phoneHref: "tel:+33644092112",
@@ -51,13 +51,13 @@ export const serviceCards = [
     title: "Naturopathie",
     href: "/prestations/naturopathie/",
     description:
-      "Retrouver un equilibre durable grace a une approche globale de votre hygiene de vie.",
+      "Retrouver un équilibre durable grâce à une approche globale de votre hygiene de vie.",
   },
   {
     title: "L’écoute Corporelle par La Voie des Sens",
     href: "/prestations/ecoute-corporelle/",
     description:
-      "Apaiser les surcharges emotionnelles et retrouver de l'espace interieur.",
+      "Apaiser les surcharges émotionnelles et retrouver de l'espace intérieur.",
   },
   {
     title: "Symptothermie",
@@ -69,6 +69,6 @@ export const serviceCards = [
     title: "Doula",
     href: "/prestations/doula/",
     description:
-      "Un accompagnement humain autour de la preconception, grossesse et post-partum.",
+      "Un accompagnement humain autour de la préconception, grossesse et post-partum.",
   },
 ] as const;

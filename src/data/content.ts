@@ -76,7 +76,14 @@ function normalizeHtml(html: string): string {
   for (const [from, to] of linkMap.entries()) {
     result = result.split(from).join(to);
   }
-  return optimizeHtmlForSeo(sanitizeCmsHtml(result));
+  return optimizeHtmlForSeo(decodeDoubleEncodedEntities(sanitizeCmsHtml(result)));
+}
+
+// Les textes repris de WordPress contiennent des entites encodees deux fois
+// (&amp;#8230;), affichees telles quelles. Seules les entites numeriques sont
+// retablies : elles restent du texte et ne peuvent pas recreer de balise.
+function decodeDoubleEncodedEntities(html: string): string {
+  return html.replace(/&amp;(#(?:\d{2,6}|x[\da-f]{2,5});)/gi, "&$1");
 }
 
 function sanitizeCmsHtml(html: string): string {
